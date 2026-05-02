@@ -36,7 +36,7 @@ Complete JSON database with realistic sample data:
 
 ### 2. **src/data/databaseService.js** - Utility Functions
 Ready-to-use helper functions:
-- `authenticateUser(email, password)` - Login verification
+- `authenticateUser(phoneNo, password)` - Login verification
 - `registerUser(userData)` - New account creation
 - `getComplaintsByUserId(userId)` - Retrieve user complaints
 - `submitComplaint(data, userId)` - Submit new complaint
@@ -69,9 +69,9 @@ For development, update your components to use the JSON service:
 import databaseService from '../data/databaseService';
 
 // Example: Login
-const handleLogin = async (email, password) => {
+const handleLogin = async (phoneNo, password) => {
   try {
-    const user = await databaseService.authenticateUser(email, password);
+    const user = await databaseService.authenticateUser(phoneNo, password);
     if (user) {
       localStorage.setItem('authToken', 'mock_token_' + Date.now());
       localStorage.setItem('userId', user.id);
@@ -97,7 +97,7 @@ import {
 } from '../services/api-json-integration';
 
 // Then use it in your components
-const response = await authAPI_JSON.login(email, password);
+const response = await authAPI_JSON.login(phoneNo, password);
 ```
 
 ### Step 3: Test with Sample Accounts
@@ -249,7 +249,7 @@ Edit `src/data/db.json` directly:
 console.log('Database:', db);
 
 // Verify a specific query
-const user = await databaseService.findUserByEmail('test@example.com');
+const user = await databaseService.findUserByphoneNo('test@example.com');
 console.log('Found user:', user);
 ```
 

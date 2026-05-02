@@ -44,8 +44,8 @@ Utility service with helper functions to read/manage JSON data:
 import databaseService from '../data/databaseService';
 
 export const authAPI = {
-  login: async (email, password) => {
-    const user = await databaseService.authenticateUser(email, password);
+  login: async (phoneNo, password) => {
+    const user = await databaseService.authenticateUser(phoneNo, password);
     if (!user) {
       throw new Error('Invalid credentials');
     }
@@ -53,9 +53,9 @@ export const authAPI = {
     return { data: { user, token } };
   },
 
-  register: async (name, email, password) => {
+  register: async (name, phoneNo, password) => {
     const user = await databaseService.registerUser({
-      name, email, password
+      name, phoneNo, password
     });
     return { data: { user } };
   }
@@ -85,12 +85,12 @@ Keep using the JSON database for development, then replace API calls with real b
 const useJSON = process.env.REACT_APP_USE_JSON_DB === 'true';
 
 export const authAPI = {
-  login: async (email, password) => {
+  login: async (phoneNo, password) => {
     if (useJSON) {
-      return databaseService.authenticateUser(email, password);
+      return databaseService.authenticateUser(phoneNo, password);
     }
     // Real API call
-    return axios.post('/api/auth/login', { email, password });
+    return axios.post('/api/auth/login', { phoenNo, password });
   }
 };
 ```

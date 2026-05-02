@@ -6,9 +6,9 @@ const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 export const databaseService = {
   // USER OPERATIONS
-  async findUserByEmail(email) {
+  async findUserByphoneNo(phoneNo) {
     await delay(200);
-    return db.users.find(user => user.email === email) || null;
+    return db.users.find(user => user.phoneNo === phoneNo) || null;
   },
 
   async findUserById(id) {
@@ -16,9 +16,9 @@ export const databaseService = {
     return db.users.find(user => user.id === id) || null;
   },
 
-  async authenticateUser(email, password) {
+  async authenticateUser(phoneNo, password) {
     await delay(300);
-    const user = db.users.find(user => user.email === email && user.password === password);
+    const user = db.users.find(user => user.phoneNo === phoneNo && user.password === password);
     if (user) {
       const { password, ...userWithoutPassword } = user;
       return userWithoutPassword;
@@ -28,9 +28,9 @@ export const databaseService = {
 
   async registerUser(userData) {
     await delay(300);
-    const existingUser = db.users.find(user => user.email === userData.email);
+    const existingUser = db.users.find(user => user.phoneNo === userData.phoneNo);
     if (existingUser) {
-      throw new Error('Email already registered');
+      throw new Error('phoneNo already registered');
     }
 
     const newUser = {
@@ -113,9 +113,9 @@ export const databaseService = {
       lama: "Waktu pemrosesan tergantung jenis aduan. Aduan rutin biasanya diproses dalam 5-7 hari kerja. Anda dapat memantau status aduan Anda secara real-time melalui portal.",
       akun: "Ya, Anda perlu membuat akun untuk mengajukan aduan dan menggunakan semua fitur portal. Pendaftaran gratis dan cepat.",
       kategori: "Kategori aduan yang tersedia adalah: Infrastruktur, Kebajikan Awam, Lesen, Kebersihan, dan Komunitas.",
-      password: "Klik tautan 'Lupa Kata Sandi?' di halaman masuk. Kami akan mengirimkan instruksi ke email Anda.",
+      password: "Klik tautan 'Lupa Kata Sandi?' di halaman masuk. Kami akan mengirimkan instruksi ke phoneNo Anda.",
       lampir: "Ya, Anda dapat melampirkan dokumen dengan ukuran maksimal 5MB. Format yang didukung: PDF, JPG, PNG, DOCX.",
-      hubung: "Hubungi kami melalui:\nEmail: support@kulai.gov.my\nTelepon: +60-7-1234-5678\nJam: Senin-Jumat, 08:00-17:00"
+      hubung: "Hubungi kami melalui:\nphoneNo: support@kulai.gov.my\nTelepon: +60-7-1234-5678\nJam: Senin-Jumat, 08:00-17:00"
     };
 
     for (const [keyword, response] of Object.entries(responses)) {
